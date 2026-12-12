@@ -99,6 +99,28 @@
     touchX = null;
   });
 
+  // Service area: "Do we come to your town?"
+  const townInput = document.getElementById('town-search');
+  const townResult = document.getElementById('town-result');
+  const towns = JSON.parse(document.getElementById('towns-data').textContent);
+  const stateNames = { GA: 'Georgia', TN: 'Tennessee', AL: 'Alabama', NC: 'North Carolina', SC: 'South Carolina', FL: 'Florida' };
+  const norm = (v) => v.toLowerCase().replace(/[^a-z0-9]/g, '');
+  townInput.addEventListener('input', () => {
+    const q = norm(townInput.value);
+    if (q.length < 2) { townResult.textContent = ''; return; }
+    const matches = towns.filter((t) => norm(t.t).startsWith(q)).slice(0, 4);
+    if (!matches.length) {
+      townResult.innerHTML = '<span class="maybe">Not on our list yet, but we travel! Call or text (941) 580-2257.</span>';
+      return;
+    }
+    townResult.innerHTML = matches.map((t) => {
+      const label = t.t + ', ' + stateNames[t.s];
+      if (t.s === 'SC') return '<span class="maybe">' + label + ': outer edge, call to confirm</span>';
+      if (t.s === 'FL') return '<span class="maybe">' + label + ': larger packages, weddings &amp; events</span>';
+      return '<span class="yes">Yes! We come to ' + label + ' ♥</span>';
+    }).join('<br>');
+  });
+
   // Scroll reveal
   const items = document.querySelectorAll('.animal, .events li, .steps li, .area, .project, .feature__img, .feature__copy');
   if ('IntersectionObserver' in window) {

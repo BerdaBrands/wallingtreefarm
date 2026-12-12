@@ -222,15 +222,49 @@ button { font: inherit; cursor: pointer; }
 @media (min-width: 900px) { .steps { grid-template-columns: repeat(3, 1fr); } }
 
 /* ---------- Service area ---------- */
-.areas { display: grid; gap: 14px; }
-.area { background: #fff; border-radius: var(--radius); padding: 20px 22px; box-shadow: var(--shadow); border-left: 5px solid var(--teal); }
-.area:nth-child(3n+2) { border-color: var(--sun); }
-.area:nth-child(3n) { border-color: var(--leaf); }
-.area h3 { font-size: 1.2rem; margin-bottom: 4px; }
+.town-finder { max-width: 560px; margin: 0 auto 36px; text-align: center; }
+.town-finder label { display: block; margin-bottom: 8px; font-family: var(--font-display); font-weight: 600; font-size: 1.15rem; color: var(--wood-dark); }
+.town-finder input {
+  width: 100%; padding: 0.85rem 1.1rem;
+  border: 2px solid var(--cream-2); border-radius: 999px;
+  background: #fff; color: var(--ink); font: inherit;
+  box-shadow: var(--shadow);
+}
+.town-finder input:focus { outline: none; border-color: var(--teal); }
+.town-finder__result { min-height: 1.6em; margin-top: 10px; font-weight: 700; color: var(--wood-dark); }
+.town-finder__result .yes { color: var(--leaf); }
+.town-finder__result .maybe { color: var(--wood); }
+.areas { display: grid; gap: 16px; align-items: start; }
+.area { background: #fff; border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); border-left: 5px solid var(--teal); }
+.area--tn, .area--sc { border-color: var(--sun); }
+.area--al { border-color: var(--leaf); }
+.area--nc { border-color: var(--wood); }
+.area h3 { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 10px; font-size: 1.35rem; }
+.area__count { font-family: var(--font-body); font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--teal-dark); }
+.area__region { margin: 2px 0 10px; font-weight: 700; color: var(--wood); font-size: 0.95rem; }
 .area p { color: var(--muted); font-size: 0.95rem; }
+.area__note { margin-bottom: 8px; padding: 8px 12px; border-radius: 10px; background: #fff5dd; color: var(--wood-dark) !important; font-weight: 700; }
+.area__towns { line-height: 1.75; }
+.area__more { margin-top: 10px; }
+.area__more summary { display: inline-block; cursor: pointer; list-style: none; padding: 6px 14px; border-radius: 999px; background: var(--cream-2); font-weight: 800; font-size: 0.9rem; color: var(--teal-dark); }
+.area__more summary::-webkit-details-marker { display: none; }
+.area__more summary::after { content: ' +'; }
+.area__more[open] summary::after { content: ' −'; }
+.area__more .area__towns { margin-top: 10px; }
+.area--fl { background: var(--teal); border-color: var(--teal-dark); color: #fff; }
+.area--fl h3, .area--fl .area__count, .area--fl .area__region, .area--fl p { color: #fff; }
+.area--fl .area__region { opacity: 0.95; }
+.area--fl p { opacity: 0.92; }
 .areas__more { text-align: center; margin-top: 28px; font-family: var(--font-display); font-size: 1.3rem; color: var(--wood-dark); }
-@media (min-width: 640px) { .areas { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 900px) { .areas { grid-template-columns: repeat(3, 1fr); gap: 20px; } }
+@media (min-width: 900px) {
+  .areas { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .area--ga { grid-column: span 2; }
+  .area--fl { grid-column: 1 / -1; }
+}
+@media (min-width: 640px) and (max-width: 899px) {
+  .areas { grid-template-columns: repeat(2, 1fr); }
+  .area--ga, .area--fl { grid-column: 1 / -1; }
+}
 
 /* ---------- Gallery (projects) ---------- */
 .projects { display: grid; gap: 16px; }
